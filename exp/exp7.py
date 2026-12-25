@@ -19,6 +19,7 @@ LAW_NAMES = {"gauss": "Gaussian", "t3": "t3", "skewt3": "skew-t3",
 TAUS = ("F", "F_star", "k", "g2")
 COUNTS = ("significant", "k_agrees", "g2_agrees", "survives_F_star")
 CHUNK_REPS = 100
+IMPLIED_SKEW = "skew-t3 implied covariance"
 
 
 def design_sigma(design: str, p: int) -> np.ndarray:
@@ -29,24 +30,32 @@ def design_sigma(design: str, p: int) -> np.ndarray:
     return synthetic.three_factor_sigma(p, seed + config.S7_THREE_FACTOR_SEED_OFFSET)
 
 
+def cell_sample(rng: np.random.Generator, law: str, sigma: np.ndarray,
+                reps: int, n: int) -> tuple[np.ndarray, np.ndarray]:
+    """Returns of one law and the population covariance they are scored against."""
+    if law == IMPLIED_SKEW:
+        draw, truth = synthetic.skew_t_implied_covariance(sigma, config.S7_T_NU)
+        return draw(rng, (reps, n)), truth
+    return synthetic.law_sample(rng, law, sigma, reps, n), sigma
+
+
 def run_cell(design: str, law: str, p: int, n: int, key: tuple[int, ...]) -> dict:
     """Simulate and analyse one (design, law, p, n) cell."""
     rng = parallel.stream(*key)
     sigma = design_sigma(design, p)
     metrics = np.concatenate([
-        rank_study.replication_metrics(
-            synthetic.law_sample(rng, law, sigma, size, n), sigma)
+        rank_study.replication_metrics(*cell_sample(rng, law, sigma, size, n))
         for size in parallel.split_reps(config.S7_REPS, max(1, config.S7_REPS // CHUNK_REPS))])
     assert metrics.shape == (config.S7_REPS, len(config.PREDICTORS), len(rank_study.CRITERIA))
-    return {"design": design, "law": LAW_NAMES[law], "p": p, "n": n,
+    return {"design": design, "law": LAW_NAMES.get(law, law), "p": p, "n": n,
             **rank_study.analyse_cell(metrics, rng)}
 
 
-def table4(cells: list[dict]) -> list[dict]:
+def table4(cells: list[dict], laws: tuple[str, ...] = tuple(LAW_NAMES.values())) -> list[dict]:
     """One row per design and law: mean Kendall tau and reversal counts."""
     rows = []
     for design in DESIGNS:
-        for law in LAW_NAMES.values():
+        for law in laws:
             group = [c for c in cells if (c["design"], c["law"]) == (design, law)]
             significant = [r for c in group for r in c["reversals"] if r["significant"]]
             rows.append({
@@ -167,6 +176,11 @@ def main() -> None:
                **{f"median_{crit}": c["medians"][i, j]
                   for j, crit in enumerate(rank_study.CRITERIA)}}
               for c in cells for i, name in enumerate(config.PREDICTORS)]
+    implied = parallel.run_tasks(
+        run_cell, [(design, IMPLIED_SKEW, p, n, (7, 9, i, p, n))
+                   for i, design in enumerate(DESIGNS)
+                   for p in config.S7_PS for n in config.S7_NS])
+    reporting.save_table(table4(implied, (IMPLIED_SKEW,)), "exp7_skew_construction")
     comparison = comparisons(rows, summary, mechanism)
     reporting.save_table(conditions, "exp7_condition_numbers")
     reporting.save_table(detail, "exp7_cell_medians")

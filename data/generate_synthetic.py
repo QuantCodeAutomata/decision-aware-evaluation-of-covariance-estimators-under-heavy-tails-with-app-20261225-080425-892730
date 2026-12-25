@@ -142,6 +142,25 @@ def skew_t_with_covariance(sigma: np.ndarray, nu: float) -> Draw:
     return draw
 
 
+def skew_t_implied_covariance(sigma: np.ndarray, nu: float) -> tuple[Draw, np.ndarray]:
+    """Skewed scale mixture multiplied by sqrt(diag sigma), with its exact covariance.
+
+    Construction of the authors' code/e1b_designs.py: the covariance of the draws
+    differs from ``sigma``.
+    """
+    scale = np.sqrt(np.diag(sigma))
+    correlation = sigma / np.outer(scale, scale)
+    first, second = mixing_moments(nu)
+    mean, moment = skewed_moments(correlation)
+    implied = np.outer(scale, scale) * (second * moment - first**2 * np.outer(mean, mean))
+    base = scale_mixture(correlation, nu, skewed=True)
+
+    def draw(rng: np.random.Generator, shape: tuple[int, ...]) -> np.ndarray:
+        return base(rng, shape) * scale
+
+    return draw, implied
+
+
 def iid_blocks(rng: np.random.Generator, draw: Draw, reps: int, n: int,
                chunk: int = config.CHUNK) -> Iterator[np.ndarray]:
     """Blocks (reps, t, p) of independent returns that add up to n observations."""

@@ -1,0 +1,3 @@
+design,law,tau_F,tau_F_star,tau_k,tau_g2,pairs,significant,k_agrees,g2_agrees,survives_F_star
+one-factor,skew-t3 implied covariance,0.287037,0.351852,0.527778,0.62037,216,59,28,39,56
+three-factor,skew-t3 implied covariance,0.62963,0.574074,0.722222,0.722222,216,30,21,10,25
