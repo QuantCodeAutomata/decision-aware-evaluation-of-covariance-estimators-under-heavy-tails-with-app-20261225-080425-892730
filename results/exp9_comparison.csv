@@ -1,0 +1,119 @@
+metric,paper,replication,relative_difference,verdict
+"Table 6 SD, 10 industries n=126 S",12.12,12.1227,0.000221561,reproduced
+"Table 6 SD, 10 industries n=126 LW",11.89,11.8916,0.000132191,reproduced
+"Table 6 SD, 10 industries n=126 OAS",11.88,11.8752,-0.000407453,reproduced
+"Table 6 SD, 10 industries n=126 QIS",12.01,12.0107,5.67801e-05,reproduced
+"Table 6 SD, 10 industries n=126 CC",12.06,12.0555,-0.000375721,reproduced
+"Table 6 SD, 10 industries n=126 SI",12.01,12.0126,0.000218731,reproduced
+"Table 6 SD, 10 industries n=126 SIM",12.49,12.4863,-0.000296415,reproduced
+"Table 6 SD, 10 industries n=126 D",14.73,14.7284,-0.000107625,reproduced
+"Table 6 SD, 10 industries n=126 I",16.19,16.1887,-8.08579e-05,reproduced
+"Table 6 SD, 10 industries n=252 S",11.94,11.9437,0.000309468,reproduced
+"Table 6 SD, 10 industries n=252 LW",11.86,11.86,1.97595e-06,reproduced
+"Table 6 SD, 10 industries n=252 OAS",11.86,11.8594,-5.13379e-05,reproduced
+"Table 6 SD, 10 industries n=252 QIS",11.91,11.9126,0.000219976,reproduced
+"Table 6 SD, 10 industries n=252 CC",12.01,12.0123,0.000192343,reproduced
+"Table 6 SD, 10 industries n=252 SI",11.9,11.8974,-0.000221543,reproduced
+"Table 6 SD, 10 industries n=252 SIM",12.57,12.5676,-0.000192376,reproduced
+"Table 6 SD, 10 industries n=252 D",14.82,14.8199,-4.08984e-06,reproduced
+"Table 6 SD, 10 industries n=252 I",16.25,16.2471,-0.00017731,reproduced
+"Table 6 SD, 10 industries n=504 S",12.14,12.1388,-0.000100238,reproduced
+"Table 6 SD, 10 industries n=504 LW",12.11,12.1114,0.000113655,reproduced
+"Table 6 SD, 10 industries n=504 OAS",12.11,12.1064,-0.000300651,reproduced
+"Table 6 SD, 10 industries n=504 QIS",12.13,12.127,-0.000244824,reproduced
+"Table 6 SD, 10 industries n=504 CC",12.17,12.1725,0.000202175,reproduced
+"Table 6 SD, 10 industries n=504 SI",12.12,12.1177,-0.000191728,reproduced
+"Table 6 SD, 10 industries n=504 SIM",12.73,12.7285,-0.000114878,reproduced
+"Table 6 SD, 10 industries n=504 D",14.92,14.9244,0.000295485,reproduced
+"Table 6 SD, 10 industries n=504 I",16.27,16.2708,5.07946e-05,reproduced
+"Table 6 SD, 25 size/BM n=126 S",10.87,10.8668,-0.000298555,reproduced
+"Table 6 SD, 25 size/BM n=126 LW",10.54,10.5363,-0.000350061,reproduced
+"Table 6 SD, 25 size/BM n=126 OAS",10.43,10.426,-0.000379551,reproduced
+"Table 6 SD, 25 size/BM n=126 QIS",10.47,10.4728,0.000264266,reproduced
+"Table 6 SD, 25 size/BM n=126 CC",12.77,12.7688,-9.29392e-05,reproduced
+"Table 6 SD, 25 size/BM n=126 SI",10.57,10.5684,-0.000155234,reproduced
+"Table 6 SD, 25 size/BM n=126 SIM",14.32,14.3226,0.000184819,reproduced
+"Table 6 SD, 25 size/BM n=126 D",16.64,16.6432,0.000191493,reproduced
+"Table 6 SD, 25 size/BM n=126 I",17.64,17.6402,1.24743e-05,reproduced
+"Table 6 SD, 25 size/BM n=252 S",10.89,10.8941,0.000377034,reproduced
+"Table 6 SD, 25 size/BM n=252 LW",10.57,10.5747,0.000442947,reproduced
+"Table 6 SD, 25 size/BM n=252 OAS",10.63,10.6293,-7.04835e-05,reproduced
+"Table 6 SD, 25 size/BM n=252 QIS",10.76,10.7576,-0.000220502,reproduced
+"Table 6 SD, 25 size/BM n=252 CC",11.9,11.8975,-0.000213606,reproduced
+"Table 6 SD, 25 size/BM n=252 SI",10.78,10.7818,0.000169562,reproduced
+"Table 6 SD, 25 size/BM n=252 SIM",14.75,14.7516,0.000107505,reproduced
+"Table 6 SD, 25 size/BM n=252 D",16.8,16.8042,0.000247246,reproduced
+"Table 6 SD, 25 size/BM n=252 I",17.71,17.7075,-0.000140031,reproduced
+"Table 6 SD, 25 size/BM n=504 S",10.99,10.9919,0.000170222,reproduced
+"Table 6 SD, 25 size/BM n=504 LW",10.82,10.8208,7.68819e-05,reproduced
+"Table 6 SD, 25 size/BM n=504 OAS",10.9,10.8964,-0.000328552,reproduced
+"Table 6 SD, 25 size/BM n=504 QIS",10.94,10.9382,-0.000168257,reproduced
+"Table 6 SD, 25 size/BM n=504 CC",11.37,11.3739,0.000339994,reproduced
+"Table 6 SD, 25 size/BM n=504 SI",10.95,10.9513,0.000118615,reproduced
+"Table 6 SD, 25 size/BM n=504 SIM",15.41,15.4109,5.88167e-05,reproduced
+"Table 6 SD, 25 size/BM n=504 D",16.97,16.9746,0.000269854,reproduced
+"Table 6 SD, 25 size/BM n=504 I",17.74,17.7405,2.66856e-05,reproduced
+"Table 6 SD, 49 industries n=252 S",10.86,10.8593,-6.57969e-05,reproduced
+"Table 6 SD, 49 industries n=252 LW",10.55,10.5493,-6.69846e-05,reproduced
+"Table 6 SD, 49 industries n=252 OAS",10.62,10.6175,-0.000237267,reproduced
+"Table 6 SD, 49 industries n=252 QIS",10.52,10.524,0.000380763,reproduced
+"Table 6 SD, 49 industries n=252 CC",10.56,10.561,9.26797e-05,reproduced
+"Table 6 SD, 49 industries n=252 SI",10.43,10.4258,-0.000403245,reproduced
+"Table 6 SD, 49 industries n=252 SIM",12.12,12.1191,-7.66314e-05,reproduced
+"Table 6 SD, 49 industries n=252 D",15.35,15.3458,-0.000270528,reproduced
+"Table 6 SD, 49 industries n=252 I",16.92,16.92,2.25664e-06,reproduced
+"Table 6 SD, 49 industries n=504 S",10.66,10.6636,0.00033705,reproduced
+"Table 6 SD, 49 industries n=504 LW",10.59,10.5863,-0.000345104,reproduced
+"Table 6 SD, 49 industries n=504 OAS",10.6,10.6023,0.000221067,reproduced
+"Table 6 SD, 49 industries n=504 QIS",10.58,10.5763,-0.000346438,reproduced
+"Table 6 SD, 49 industries n=504 CC",10.6,10.6028,0.000262221,reproduced
+"Table 6 SD, 49 industries n=504 SI",10.54,10.5366,-0.000325686,reproduced
+"Table 6 SD, 49 industries n=504 SIM",12.45,12.4463,-0.000297992,reproduced
+"Table 6 SD, 49 industries n=504 D",15.45,15.4542,0.000270146,reproduced
+"Table 6 SD, 49 industries n=504 I",16.92,16.9187,-7.61498e-05,reproduced
+"Table 6 SD, 49 industries n=1008 S",10.87,10.8675,-0.000229716,reproduced
+"Table 6 SD, 49 industries n=1008 LW",10.85,10.847,-0.000273304,reproduced
+"Table 6 SD, 49 industries n=1008 OAS",10.85,10.8466,-0.000310898,reproduced
+"Table 6 SD, 49 industries n=1008 QIS",10.83,10.8279,-0.000190344,reproduced
+"Table 6 SD, 49 industries n=1008 CC",10.85,10.85,-1.55018e-06,reproduced
+"Table 6 SD, 49 industries n=1008 SI",10.82,10.8178,-0.000207573,reproduced
+"Table 6 SD, 49 industries n=1008 SIM",12.86,12.855,-0.000388366,reproduced
+"Table 6 SD, 49 industries n=1008 D",15.53,15.5256,-0.000285104,reproduced
+"Table 6 SD, 49 industries n=1008 I",16.87,16.8656,-0.000260365,reproduced
+"Table 6 SD, 95 size/BM n=504 S",10.03,10.0342,0.000416887,reproduced
+"Table 6 SD, 95 size/BM n=504 LW",9.76,9.75696,-0.000311711,reproduced
+"Table 6 SD, 95 size/BM n=504 OAS",9.9,9.89925,-7.55745e-05,reproduced
+"Table 6 SD, 95 size/BM n=504 QIS",9.65,9.64647,-0.000366315,reproduced
+"Table 6 SD, 95 size/BM n=504 CC",9.78,9.77864,-0.000139227,reproduced
+"Table 6 SD, 95 size/BM n=504 SI",9.76,9.75607,-0.000402288,reproduced
+"Table 6 SD, 95 size/BM n=504 SIM",13.99,13.9874,-0.000185137,reproduced
+"Table 6 SD, 95 size/BM n=504 D",16.8,16.7984,-9.77272e-05,reproduced
+"Table 6 SD, 95 size/BM n=504 I",17.74,17.7378,-0.000121516,reproduced
+"SD spread of consistent predictors, 49 industries n=126",1.4,1.40169,0.00120835,reproduced
+"SD spread of consistent predictors, 49 industries n=252",0.43,0.433491,0.00811928,reproduced
+"SD spread of consistent predictors, 49 industries n=504",0.13,0.127026,-0.0228794,reproduced
+"SD spread of consistent predictors, 49 industries n=1008",0.05,0.0497489,-0.00502145,reproduced
+Table 7 main: reversals,81,81,0,reproduced
+Table 7 main: variance_significant,33,33,0,reproduced
+Table 7 main: variance_significant_by_k,33,33,0,reproduced
+Table 7 main: both_significant,14,14,0,reproduced
+Table 7 main: both_significant_by_k,14,14,0,reproduced
+Table 7 stress: reversals,25,25,0,reproduced
+Table 7 stress: variance_significant,18,18,0,reproduced
+Table 7 stress: variance_significant_by_k,17,17,0,reproduced
+Table 7 stress: both_significant,2,2,0,reproduced
+Table 7 stress: both_significant_by_k,2,2,0,reproduced
+"main design: distinct pairs, variance",14,14,0,reproduced
+"main design: distinct pairs, both",10,10,0,reproduced
+"SD, 25 size/BM n=252 S",10.89,10.8941,0.000377034,reproduced
+"median Frobenius error, 25 size/BM n=252 S",0.5019,0.501851,-9.69294e-05,reproduced
+"SD, 25 size/BM n=252 OAS",10.63,10.6293,-7.04835e-05,reproduced
+"median Frobenius error, 25 size/BM n=252 OAS",0.5043,0.50428,-3.91285e-05,reproduced
+"SD, 10 industries n=252 SIM",12.57,12.5676,-0.000192376,reproduced
+"median Frobenius error, 10 industries n=252 SIM",0.4883,0.488257,-8.77031e-05,reproduced
+"SD, 10 industries n=252 LW",11.86,11.86,1.97595e-06,reproduced
+"median Frobenius error, 10 industries n=252 LW",0.5012,0.501155,-9.0088e-05,reproduced
+"min Kendall tau of F, main design",0.06,0.0555556,-0.0740741,reproduced
+"max Kendall tau of F, main design",0.72,0.722222,0.00308642,reproduced
+"min Kendall tau of k, main design",0.61,0.611111,0.00182149,reproduced
+"max Kendall tau of k, main design",1,1,0,reproduced

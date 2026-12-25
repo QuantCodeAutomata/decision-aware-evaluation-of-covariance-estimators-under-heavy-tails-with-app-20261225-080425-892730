@@ -12,9 +12,12 @@ from src import config
 
 
 def sample_cov(x: np.ndarray) -> np.ndarray:
-    """Demeaned sample covariance with divisor n."""
-    centred = x - x.mean(axis=0)
-    return centred.T @ centred / len(x)
+    """Demeaned sample covariance with divisor n - 1.
+
+    Sections 7-8 do not specify the divisor; numpy.cov is used as in the authors'
+    code/e1_rank_reversal.py. GMV weights do not depend on it.
+    """
+    return np.cov(x, rowvar=False)
 
 
 def lw_intensity(x: np.ndarray) -> tuple[float, np.ndarray, float]:
@@ -138,23 +141,22 @@ def single_index_model(x: np.ndarray) -> np.ndarray:
 
     OLS betas and a diagonal residual covariance (SIM, Section 7.1).
     """
-    n = len(x)
     y = x - x.mean(axis=0)
     market = y.mean(axis=1)
-    var_mkt = market @ market / n
-    beta = y.T @ market / n / var_mkt
+    beta = y.T @ market / (market @ market)
     residual = y - np.outer(market, beta)
-    return var_mkt * np.outer(beta, beta) + np.diag(np.mean(residual**2, axis=0))
+    var_mkt = market @ market / (len(x) - 1)
+    return var_mkt * np.outer(beta, beta) + np.diag(residual.var(axis=0, ddof=1))
 
 
 def diagonal(x: np.ndarray) -> np.ndarray:
     """Diagonal of the sample covariance."""
-    return np.diag(x.var(axis=0))
+    return np.diag(x.var(axis=0, ddof=1))
 
 
 def scaled_identity(x: np.ndarray) -> np.ndarray:
     """tr(S)/p I, whose GMV portfolio is 1/N."""
-    return x.var(axis=0).mean() * np.eye(x.shape[1])
+    return x.var(axis=0, ddof=1).mean() * np.eye(x.shape[1])
 
 
 ESTIMATORS = dict(zip(config.PREDICTORS, (

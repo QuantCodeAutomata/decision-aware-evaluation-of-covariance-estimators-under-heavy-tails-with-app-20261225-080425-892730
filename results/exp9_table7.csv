@@ -1,0 +1,3 @@
+design,reversals,variance_significant,variance_significant_by_k,both_significant,both_significant_by_k,pairs_variance,pairs_both,second_moment_agrees
+main,81,33,33,14,14,14,10,33
+stress,25,18,17,2,2,13,2,18

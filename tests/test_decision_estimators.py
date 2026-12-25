@@ -84,8 +84,8 @@ def test_scaled_identity_gives_equal_weights(design):
 
 def test_structured_targets_keep_sample_variances(design):
     _, x = design
-    expected = np.var(x, axis=0, ddof=1)  # covShrinkage uses the divisor n - 1
-    for name in ("CC", "SI"):
+    expected = np.var(x, axis=0, ddof=1)  # sample-based predictors use the divisor n - 1
+    for name in ("S", "CC", "SI", "SIM", "D"):
         np.testing.assert_allclose(np.diag(estimators.ESTIMATORS[name](x)), expected)
 
 

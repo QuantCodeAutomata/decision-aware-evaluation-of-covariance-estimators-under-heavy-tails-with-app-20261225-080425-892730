@@ -1,0 +1,50 @@
+{
+  "panels": [
+    {
+      "panel": "ind10",
+      "release": "202610",
+      "rows": 13823,
+      "first_date": "1972-01-03",
+      "last_date": "2026-10-30",
+      "portfolios_total": 10,
+      "portfolios_used": 10,
+      "dropped": []
+    },
+    {
+      "panel": "ind49",
+      "release": "202610",
+      "rows": 13823,
+      "first_date": "1972-01-03",
+      "last_date": "2026-10-30",
+      "portfolios_total": 49,
+      "portfolios_used": 49,
+      "dropped": []
+    },
+    {
+      "panel": "sbm25",
+      "release": "202610",
+      "rows": 13823,
+      "first_date": "1972-01-03",
+      "last_date": "2026-10-30",
+      "portfolios_total": 25,
+      "portfolios_used": 25,
+      "dropped": []
+    },
+    {
+      "panel": "sbm100",
+      "release": "202610",
+      "rows": 13823,
+      "first_date": "1972-01-03",
+      "last_date": "2026-10-30",
+      "portfolios_total": 100,
+      "portfolios_used": 95,
+      "dropped": [
+        "BIG HiBM",
+        "ME10 BM8",
+        "ME10 BM9",
+        "ME7 BM10",
+        "ME9 BM10"
+      ]
+    }
+  ]
+}
