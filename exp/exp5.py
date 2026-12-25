@@ -103,6 +103,15 @@ def sign_probability(sigma: np.ndarray, skewed: bool, key: tuple[int, ...]) -> d
             "standard_error": float(np.sqrt(probability * (1 - probability) / config.P53_DRAWS))}
 
 
+def sign_sensitivity(sigma: np.ndarray) -> list[dict]:
+    """P(N < 0) for the skewed marks on independent sets of LePage draws."""
+    values = [sign_probability(sigma, True, (5, 3, k))["P_negative"]
+              for k in range(config.T2_CHECK_SETS)]
+    return [{"marks": "skewed", "sets": len(values), "draws_per_set": config.P53_DRAWS,
+             "min": min(values), "max": max(values), "pooled": float(np.mean(values)),
+             "paper": paper_values.P53["skewed"]}]
+
+
 def plot(cells: list[dict], limits: list[dict]) -> None:
     """IQR of Q_n and P(LW better) against n."""
     figure, axes = plt.subplots(1, 2, figsize=(10, 4))
@@ -175,6 +184,7 @@ def main() -> None:
     reporting.save_table(signs, "exp5_proposition53")
     reporting.save_table(comparison, "exp5_comparison")
     reporting.save_table(gaussian_gain_sensitivity(sigma), "exp5_gaussian_gain_seeds")
+    reporting.save_table(sign_sensitivity(sigma), "exp5_proposition53_seeds")
     plot(cells, limits)
     reporting.print_summary(comparison)
 
