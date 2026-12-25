@@ -78,6 +78,20 @@ def test_size(beta: float, gamma: float, correlation: np.ndarray,
             "FMP": float(rejections[:, 0].mean()), "CBB": float(rejections[:, 1].mean())}
 
 
+def size_sensitivity(beta: float, gamma: float, correlation: np.ndarray,
+                     key: tuple[int, ...], paper: dict[str, float]) -> list[dict]:
+    """Spread of the rejection rates over independent sets of replications."""
+    sets = [test_size(beta, gamma, correlation, (*key, k))
+            for k in range(config.T9_SIZE_CHECK_SETS)]
+    rows = []
+    for test in ("FMP", "CBB"):
+        rates = [s[test] for s in sets]
+        rows.append({"beta": beta, "test": test, "sets": len(rates),
+                     "reps_per_set": config.T9_SIZE_REPS, "min": min(rates), "max": max(rates),
+                     "pooled": float(np.mean(rates)), "paper": paper[test]})
+    return rows
+
+
 def plot(cells: list[dict], constants: dict[float, float]) -> None:
     """Scaled mean loss against n for both models, with K_dep."""
     figure, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
@@ -126,6 +140,7 @@ def main() -> None:
     """Reproduce Appendix C.9 (Table 8) and Appendix C.10 (Table 9)."""
     correlation = synthetic.one_factor_sigma(config.SV_P, config.SEED_GARCH_DESIGN)
     cells, constants, sizes, comparison, k_dep = [], [], [], [], {}
+    size_seeds = []
     for b, beta in enumerate(config.SV_BETAS):
         gamma = volatility.solve_gamma(beta, config.SV_KAPPA)
         seeds = parallel.run_tasks(
@@ -142,11 +157,14 @@ def main() -> None:
                                            (4, 1, b, i, m)))
                 print(beta_cells[-1], flush=True)
         sizes.append(test_size(beta, gamma, correlation, (4, 2, b)))
+        size_seeds.extend(size_sensitivity(beta, gamma, correlation, (4, 3, b),
+                                           paper_values.T9_SIZE[beta]))
         cells.extend(beta_cells)
         comparison.extend(comparisons(beta, constant, beta_cells, sizes[-1]))
     reporting.save_table(constants, "exp4_constants")
     reporting.save_table(cells, "exp4_scaled_loss")
     reporting.save_table(sizes, "exp4_test_size")
+    reporting.save_table(size_seeds, "exp4_test_size_seeds")
     reporting.save_table(comparison, "exp4_comparison")
     plot(cells, k_dep)
     reporting.print_summary(comparison)

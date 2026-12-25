@@ -47,6 +47,20 @@ def run_cell(kappa: float, design: str, n: int, reps: int, key: tuple[int, ...])
     }
 
 
+def seed_sensitivity() -> list[dict]:
+    """Scaled mean loss of selected cells on independent seeds."""
+    rows = []
+    for j, (design, kappa, n) in enumerate(config.T1_CHECK_CELLS):
+        values = [run_cell(kappa, design, n, config.T1_REPS, (1, 900 + k, j))["scaled_mean_loss"]
+                  for k in range(config.T1_CHECK_SETS)]
+        paper = paper_values.T1_SIM[(design, kappa)][config.T1_NS.index(n)]
+        rows.append({"design": design, "kappa": kappa, "n": n, "sets": len(values),
+                     "reps_per_set": config.T1_REPS, "min": min(values),
+                     "median": float(np.median(values)), "max": max(values),
+                     "pooled": float(np.mean(values)), "paper": paper})
+    return rows
+
+
 def plot(cells: list[dict], constants: dict) -> None:
     """Scaled mean loss against n with the limiting constant K."""
     figure, axes = plt.subplots(2, 3, figsize=(12, 6.5), sharex=True)
@@ -96,6 +110,7 @@ def main() -> None:
     reporting.save_table(cells, "exp1_table1_simulation")
     reporting.save_table(constant_rows, "exp1_table1_constants")
     reporting.save_table(comparison, "exp1_comparison")
+    reporting.save_table(seed_sensitivity(), "exp1_seed_sensitivity")
     plot(cells, constants)
     reporting.print_summary(comparison)
 

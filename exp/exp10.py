@@ -86,26 +86,29 @@ def scaled_loss_rows(cells: list[dict]) -> list[dict]:
     return rows
 
 
-def gain_row(replications: str, values: np.ndarray) -> dict:
+def gain_row(kappa: float, replications: str, values: np.ndarray) -> dict:
     """Scaled mean losses and the LW gain at the largest n for one set of replications."""
-    scale = config.T10_NS[-1] ** (config.T10_CHECK_KAPPA / 2 - 1)
+    scale = config.T10_NS[-1] ** (kappa / 2 - 1)
     loss_s, loss_lw = (values[:, STATISTICS.index(name)] for name in ("RL_S", "RL_LW"))
-    return {"replications": replications, "reps": len(values),
+    return {"law": label(kappa), "replications": replications, "reps": len(values),
             "scaled_S": scale * loss_s.mean(), "scaled_LW": scale * loss_lw.mean(),
             "mean_gain_LW": 1 - loss_lw.mean() / loss_s.mean(),
             "median_paired_gain_LW": float(np.median(1 - loss_lw / loss_s))}
 
 
 def seed_sensitivity() -> list[dict]:
-    """Spread of the mean LW gain over independent sets of replications."""
-    sets = []
-    for k in range(config.T10_CHECK_SETS):
-        pieces = parallel.split_reps(config.T10_REPS_LARGE, 4 * config.N_WORKERS)
-        tasks = [(config.T10_CHECK_KAPPA, config.T10_NS[-1], size, (10, 500 + k, i))
-                 for i, size in enumerate(pieces)]
-        sets.append(np.concatenate(parallel.run_tasks(statistics_chunk, tasks)))
-    rows = [gain_row(f"set {k + 1}", values) for k, values in enumerate(sets)]
-    return rows + [gain_row("pooled", np.concatenate(sets))]
+    """Spread of the scaled mean losses over independent sets of replications."""
+    rows = []
+    for j, kappa in enumerate(k for k in config.T10_KAPPAS if not np.isinf(k)):
+        sets = []
+        for k in range(config.T10_CHECK_SETS):
+            pieces = parallel.split_reps(config.T10_REPS_LARGE, 4 * config.N_WORKERS)
+            tasks = [(kappa, config.T10_NS[-1], size, (10, 500 + k, j, i))
+                     for i, size in enumerate(pieces)]
+            sets.append(np.concatenate(parallel.run_tasks(statistics_chunk, tasks)))
+        rows += [gain_row(kappa, f"set {k + 1}", values) for k, values in enumerate(sets)]
+        rows.append(gain_row(kappa, "pooled", np.concatenate(sets)))
+    return rows
 
 
 def comparisons(slopes: list[dict], constants: list[dict], losses: list[dict]) -> list[dict]:
