@@ -44,6 +44,22 @@ def scaled_difference(sigma: np.ndarray, nu: float, n: int, reps: int,
     return cell
 
 
+def gaussian_gain_sensitivity(sigma: np.ndarray) -> list[dict]:
+    """Spread of the Gaussian median LW gain at the largest n over independent sets."""
+    n, reps = max(config.T2_NS), config.T2_REPS_LARGE
+    gains = []
+    for k in range(config.T2_CHECK_SETS):
+        pieces = parallel.split_reps(reps, 10)
+        tasks = [(sigma, float("inf"), n, size, (5, 700 + k, i)) for i, size in enumerate(pieces)]
+        loss_s, loss_lw = np.concatenate(parallel.run_tasks(paired_losses, tasks), axis=1)
+        gains.append((loss_s - loss_lw) / loss_s)
+    rows = [{"replications": f"set {k + 1}", "reps": reps,
+             "median_gain": float(np.median(g))} for k, g in enumerate(gains)]
+    pooled = np.concatenate(gains)
+    return rows + [{"replications": "pooled", "reps": len(pooled),
+                    "median_gain": float(np.median(pooled))}]
+
+
 def limit_chunk(sigma: np.ndarray, nu: float, draws: int, key: tuple[int, ...]) -> np.ndarray:
     """Draws of R* from its LePage representation."""
     rng = parallel.stream(*key)
@@ -158,6 +174,7 @@ def main() -> None:
     reporting.save_table(limits, "exp5_table2_limit")
     reporting.save_table(signs, "exp5_proposition53")
     reporting.save_table(comparison, "exp5_comparison")
+    reporting.save_table(gaussian_gain_sensitivity(sigma), "exp5_gaussian_gain_seeds")
     plot(cells, limits)
     reporting.print_summary(comparison)
 
