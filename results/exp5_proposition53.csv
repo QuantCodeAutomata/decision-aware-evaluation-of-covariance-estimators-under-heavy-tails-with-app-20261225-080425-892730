@@ -1,0 +1,3 @@
+marks,draws,P_negative,standard_error
+skewed,20000,0.4807,0.0035329
+gaussian,20000,0.49775,0.0035355

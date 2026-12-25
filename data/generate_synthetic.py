@@ -152,6 +152,19 @@ def iid_blocks(rng: np.random.Generator, draw: Draw, reps: int, n: int,
 
 # ---- volatility recursions --------------------------------------------------
 
+def centred_skew_marks(sigma: np.ndarray) -> tuple[Draw, np.ndarray]:
+    """Skewed marks g(Z) - E g(Z), Z ~ N(0, sigma), and their covariance (Proposition 5.3)."""
+    scale = np.sqrt(np.diag(sigma))
+    mean, moment = skewed_moments(sigma / np.outer(scale, scale))
+    factor = np.linalg.cholesky(sigma)
+
+    def draw(rng: np.random.Generator, shape: tuple[int, ...]) -> np.ndarray:
+        z = rng.standard_normal(shape + (len(factor),)) @ factor.T
+        return scale * (skewed_base(z / scale) - mean)
+
+    return draw, np.outer(scale, scale) * (moment - np.outer(mean, mean))
+
+
 def stochastic_volatility_blocks(
         rng: np.random.Generator, reps: int, n: int, beta: float, gamma: float,
         burn: int, omega: float = config.SV_OMEGA, block: int = 512,
