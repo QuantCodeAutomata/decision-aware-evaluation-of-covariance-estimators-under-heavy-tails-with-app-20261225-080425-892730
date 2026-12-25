@@ -1,0 +1,38 @@
+metric,paper,replication,relative_difference,verdict
+"slope LW, t2.5",-0.46,-0.441993,0.0391462,reproduced
+"slope CC, t2.5",-0.32,-0.306015,0.0437026,reproduced
+"slope SI, t2.5",-0.45,-0.474391,-0.0542032,reproduced
+"slope OAS, t2.5",-0.99,-0.98721,0.00281838,reproduced
+"LW/OAS intensity at n=250, t2.5",7.7,7.37976,-0.0415895,reproduced
+"slope LW, t3",-0.63,-0.663966,-0.0539145,reproduced
+"slope CC, t3",-0.55,-0.592392,-0.0770756,reproduced
+"slope SI, t3",-0.64,-0.62353,0.0257347,reproduced
+"slope OAS, t3",-0.99,-0.989744,0.000258596,reproduced
+"LW/OAS intensity at n=250, t3",4.8,4.40332,-0.0826407,reproduced
+"slope LW, t3.5",-0.78,-0.778744,0.00160998,reproduced
+"slope CC, t3.5",-0.73,-0.71755,0.0170544,reproduced
+"slope SI, t3.5",-0.78,-0.759157,0.0267212,reproduced
+"slope OAS, t3.5",-1,-0.991279,0.00872146,reproduced
+"LW/OAS intensity at n=250, t3.5",3.5,3.57915,0.022613,reproduced
+"slope LW, Gaussian",-0.99,-0.99729,-0.00736359,reproduced
+"slope CC, Gaussian",-0.98,-0.983555,-0.00362744,reproduced
+"slope SI, Gaussian",-0.99,-0.986747,0.00328549,reproduced
+"slope OAS, Gaussian",-1,-0.996866,0.00313409,reproduced
+"LW/OAS intensity at n=250, Gaussian",1,1.00352,0.00351608,reproduced
+"K, t2.5",0.311,0.312214,0.00390387,reproduced
+"K_LW, t2.5",0.317,0.318213,0.0038272,reproduced
+"K_LW/K, t2.5",1.01929,1.01921,-7.63706e-05,reproduced
+"K, t3",1.32,1.33689,0.0127926,reproduced
+"K_LW, t3",1.293,1.30799,0.0115895,reproduced
+"K_LW/K, t3",0.979545,0.978382,-0.00118792,reproduced
+"K, t3.5",7.14,7.09604,-0.00615702,reproduced
+"K_LW, t3.5",6.94,6.89924,-0.00587335,reproduced
+"K_LW/K, t3.5",0.971989,0.972266,0.000285434,reproduced
+"n^(a-1) E[RL] S at n=16000, t2.5",0.48,0.429635,-0.104926,partially reproduced
+"n^(a-1) E[RL] LW at n=16000, t2.5",0.41,0.336164,-0.180087,partially reproduced
+"mean-loss gain of LW, t3, n=250",0.17,0.206889,0.216993,partially reproduced
+"n^(a-1) E[RL] S at n=16000, t3",1.37,1.11496,-0.186159,partially reproduced
+"n^(a-1) E[RL] LW at n=16000, t3",1.33,1.40578,0.0569804,reproduced
+"mean-loss gain of LW, t3, n=16000",0.03,-0.260835,-9.6945,not reproduced
+"n^(a-1) E[RL] S at n=16000, t3.5",6.21,5.22368,-0.158828,partially reproduced
+"n^(a-1) E[RL] LW at n=16000, t3.5",5.72,5.25903,-0.0805897,reproduced
