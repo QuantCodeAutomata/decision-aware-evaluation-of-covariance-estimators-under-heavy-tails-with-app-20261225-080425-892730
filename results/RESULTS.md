@@ -40,6 +40,8 @@ tail index kappa/4 < 1. Ten independent sets of 2000 replications show this spre
 n = 64000, the pooled excess over K is inside the paper's 12-18% range (pooled 0.359 symmetric and
 0.630 skewed against K = 0.312 and 0.561), while the main run lies slightly below it. At kappa = 3,
 symmetric, n = 4000, the sets range from 1.25 to 1.45 and the paper's 1.219 lies just below them.
+In the skewed design at kappa = 3, n = 64000, the paper's 3.109 lies below all ten sets (3.40 to
+3.72; the main run gives 3.42). The cause of this difference was not identified.
 
 | Metric | Paper | Paper's range | Replication | Verdict |
 |---|---|---|---|---|
@@ -141,7 +143,8 @@ errors (0.666 with standard error 0.035 against 0.695; 0.342 with standard error
   pooled 3.9%) and 2.8% to 5.2% (beta = 0.8, pooled 4.0%) for the subsampled test, against 5.8% and
   2.4% in the paper. The test here makes the same decisions as the authors' code on the same data,
   so the gap is attributed to sampling variation between random draws; the paper's values lie just
-  outside the spread of the ten sets.
+  outside the spread of the ten sets. The block bootstrap pools to 5.8% and 5.9% (paper 8.4% and
+  4.6%) and remains mildly oversized.
 
 | Metric | Paper | Paper's range | Replication | Verdict |
 |---|---|---|---|---|
@@ -342,6 +345,9 @@ scale-free Frobenius error (249), the condition number tracks the decision bette
 Frobenius error (mean Kendall tau 0.67 against 0.49), and SI and QIS have the best average decision
 ranks. The condition number orders 177 of 311 significant reversals (57%) against the paper's 184
 of 283 (65%). The condition numbers of the three-factor design are 94 and 2166, as in the paper.
+The first-order seen component g^2 orders 5 to 9 of the significant reversals per heavy-tailed or
+clustered law in the three-factor design, in line with the paper's 4 to 14. S against OAS, LW, QIS
+and CC, and QIS against CC, are the pairs that reverse most often, in the paper's order.
 
 - **Skew-t3 rows.** The paper states that every law is scaled to covariance Sigma, which is what
   the main results do. The authors' code instead multiplies the skewed mixture by sqrt(diag Sigma)
@@ -474,6 +480,10 @@ ME9 BM10 (missing values). Hill estimates use 1990-01-02 to 2026-10-30 (9276 day
 GARCH(1,1) is fitted on the same period. Files: `exp8_table5.csv`, `exp8_data.json`,
 `exp8_tail_index.png`.
 
+All compared values are reproduced: raw returns have median tail indices between 3.2 and 3.4,
+inside (2,4) for 98-100% of the series in each panel; GARCH-filtered innovations have medians
+between 4.7 and 5.1; the median GARCH persistence is about 0.99.
+
 | Metric | Paper | Replication | Verdict |
 |---|---|---|---|
 | median Hill, 10 industries, raw | 3.35 | 3.384 | reproduced |
@@ -520,7 +530,10 @@ Sections 8.2-8.3, Tables 6 and 7. The same four panels, 1972-01-03 to 2026-10-30
 the sample covariance of the following 252 days. Files: `exp9_table6.csv`, `exp9_table7.csv`,
 `exp9_reversals.csv`, `exp9_data.json`, `exp9_backtest.png`.
 
-All compared values are reproduced, including every count of Table 7.
+All compared values are reproduced, including every count of Table 7. In the main design the
+condition number orders all 33 significant reversals correctly, and the spread of realized standard
+deviations of the six consistent predictors on the 49 industries falls from 1.40 to 0.05 points
+between n = 126 and n = 1008.
 
 | Metric | Paper | Replication | Verdict |
 |---|---|---|---|
