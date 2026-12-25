@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 import requests
 
-from data.data_loader import FrenchDataError, load_panel
+from data.data_loader import load_panel
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -19,7 +19,7 @@ def french_slice(request: pytest.FixtureRequest) -> pd.DataFrame:
         return pd.read_pickle(path)
     try:
         returns, _ = load_panel("ind10", "2019-01-01", "2020-12-31")
-    except (FrenchDataError, requests.RequestException) as error:
+    except (requests.ConnectionError, requests.Timeout) as error:
         pytest.skip(f"French Data Library unavailable: {error}")
     returns.to_pickle(path)
     return returns
