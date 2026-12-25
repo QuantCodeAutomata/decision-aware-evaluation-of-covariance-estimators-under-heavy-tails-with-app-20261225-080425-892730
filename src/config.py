@@ -23,7 +23,8 @@ T1_NS_EXTRA = {3.0: (256_000,)}  # additional sample size by kappa (Table 1)
 T1_REPS = 2_000  # replications per cell (not specified in the paper; REPO)
 T1_REPS_LARGE = 500  # replications at n = 256000 (not specified in the paper; REPO)
 T1_K_DRAWS = 1_000_000  # draws of Y for the direction measure in K (not specified; REPO)
-T1_CHECK_CELLS = (("symmetric", 3.0, 4_000), ("symmetric", 3.0, 64_000), ("skewed", 3.0, 64_000))  # cells rerun on independent seeds (not in the paper)
+T1_CHECK_CELLS = (("symmetric", 3.0, 4_000), ("symmetric", 3.0, 64_000), ("skewed", 3.0, 64_000),
+                  ("symmetric", 2.5, 64_000), ("skewed", 2.5, 64_000))  # cells rerun on independent seeds (not in the paper)
 T1_CHECK_SETS = 10  # independent sets per checked cell (not in the paper)
 T1_K_GRID = 801  # grid points in the direction cosine c (not specified; REPO)
 
@@ -47,6 +48,8 @@ ESS_NS = (250, 1_000, 4_000)  # sample sizes (Section 4.1)
 ESS_REPS = 1_500  # paths per cell (Section 4.1)
 
 # ---- Tables 8 and 9 (Conjecture C.1, GARCH feedback) -------------------------
+T9_RATIO_CHECK_CELLS = ((0.5, 2_000), (0.5, 8_000), (0.8, 8_000))  # (beta, n) rerun on independent seeds (not in the paper)
+T9_RATIO_CHECK_SETS = 10  # independent sets per rerun cell (not in the paper)
 KDEP_CLUSTERS = 20_000  # cluster draws per seed (not specified in the paper; REPO)
 KDEP_Y_POINTS = 64  # log-spaced grid in y (not specified in the paper; REPO)
 KDEP_Y_RANGE = (1e-5, 1e5)  # truncation of y (not specified in the paper; REPO)
@@ -95,6 +98,9 @@ T3_DESIGN_SEED = 5  # factor model of the innovations (not specified in the pape
 T3_LOADING = (0.5, 1.5)  # uniform range of loadings and specific variances (REPO)
 T3_WB_RANGE = (-0.2, 0.6)  # raw weights of the second portfolio (not specified; REPO)
 T3_SKEW_DF = 3  # chi-square degrees of freedom of the skewed factor (not specified; REPO)
+T3_CHECK_CELLS = ((3.0, "symmetric", 2_500), (3.0, "symmetric", 13_000), (3.0, "skewed", 13_000),
+                  (3.5, "symmetric", 2_500), (3.5, "symmetric", 13_000))  # cells rerun on independent seeds (not in the paper)
+T3_CHECK_SETS = 10  # independent sets of T3_REPS replications per rerun cell (not in the paper)
 BOOT_BLOCK = 21  # circular block length in days (Section 6)
 BOOT_REPS = 999  # bootstrap resamples (not specified in the paper; REPO)
 SUB_BLOCK_FACTOR = 1.5  # block length floor(factor sqrt(n)) (Section 6)

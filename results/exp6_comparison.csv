@@ -1,33 +1,33 @@
-metric,paper,replication,relative_difference,verdict,mc_half_width
-"HAC-DM, kappa=3.0, symmetric, n=2500",3.7,3.33333,-0.0990991,reproduced,2.17963
-"CBB, kappa=3.0, symmetric, n=2500",6.5,8,0.230769,partially reproduced,2.84664
-"FMP, kappa=3.0, symmetric, n=2500",5.2,4.16667,-0.198718,partially reproduced,2.56375
-"Centred, kappa=3.0, symmetric, n=2500",14.7,13.6667,-0.0702948,reproduced,4.08886
-"HAC-DM, kappa=3.0, symmetric, n=13000",3.2,4.33333,0.354167,partially reproduced,2.03227
-"CBB, kappa=3.0, symmetric, n=13000",5.3,6.16667,0.163522,partially reproduced,2.58692
-"FMP, kappa=3.0, symmetric, n=13000",4.2,5,0.190476,partially reproduced,2.3162
-"Centred, kappa=3.0, symmetric, n=13000",12.8,14,0.09375,reproduced,3.85774
-"HAC-DM, kappa=3.0, skewed, n=2500",3.8,3.5,-0.0789474,reproduced,2.20774
-"CBB, kappa=3.0, skewed, n=2500",7,6.66667,-0.047619,reproduced,2.94618
-"FMP, kappa=3.0, skewed, n=2500",4.5,4.83333,0.0740741,reproduced,2.39374
-"Centred, kappa=3.0, skewed, n=2500",17.7,14,-0.20904,partially reproduced,4.40713
-"HAC-DM, kappa=3.0, skewed, n=13000",3.7,2.66667,-0.279279,partially reproduced,2.17963
-"CBB, kappa=3.0, skewed, n=13000",5.3,6.16667,0.163522,partially reproduced,2.58692
-"FMP, kappa=3.0, skewed, n=13000",5.3,4.33333,-0.18239,partially reproduced,2.58692
-"Centred, kappa=3.0, skewed, n=13000",15.5,15.5,0,reproduced,4.17892
-"HAC-DM, kappa=3.5, symmetric, n=2500",4,3.33333,-0.166667,partially reproduced,2.26274
-"CBB, kappa=3.5, symmetric, n=2500",5.7,5.66667,-0.00584795,reproduced,2.67709
-"FMP, kappa=3.5, symmetric, n=2500",4.5,3.66667,-0.185185,partially reproduced,2.39374
-"Centred, kappa=3.5, symmetric, n=2500",12,12.3333,0.0277778,reproduced,3.75233
-"HAC-DM, kappa=3.5, symmetric, n=13000",4,4.16667,0.0416667,reproduced,2.26274
-"CBB, kappa=3.5, symmetric, n=13000",6.7,5.66667,-0.154229,partially reproduced,2.88701
-"FMP, kappa=3.5, symmetric, n=13000",5,4.5,-0.1,reproduced,2.51661
-"Centred, kappa=3.5, symmetric, n=13000",11.5,10.1667,-0.115942,partially reproduced,3.68375
-"HAC-DM, kappa=3.5, skewed, n=2500",3.2,3.5,0.09375,reproduced,2.03227
-"CBB, kappa=3.5, skewed, n=2500",6.2,5.83333,-0.0591398,reproduced,2.78462
-"FMP, kappa=3.5, skewed, n=2500",4.2,4.66667,0.111111,partially reproduced,2.3162
-"Centred, kappa=3.5, skewed, n=2500",12.7,12.6667,-0.00262467,reproduced,3.84484
-"HAC-DM, kappa=3.5, skewed, n=13000",3.3,4,0.212121,partially reproduced,2.06272
-"CBB, kappa=3.5, skewed, n=13000",5.8,6.5,0.12069,partially reproduced,2.69904
-"FMP, kappa=3.5, skewed, n=13000",4,4.33333,0.0833333,reproduced,2.26274
-"Centred, kappa=3.5, skewed, n=13000",11.2,12.1667,0.0863095,reproduced,3.64154
+metric,paper,replication,relative_difference,verdict,paper_range,mc_half_width
+"HAC-DM, kappa=3.0, symmetric, n=2500",3.7,3.33333,-0.0990991,reproduced,3.2 to 4,2.17963
+"CBB, kappa=3.0, symmetric, n=2500",6.5,8,0.230769,not reproduced,0 to 7,2.84664
+"FMP, kappa=3.0, symmetric, n=2500",5.2,4.16667,-0.198718,partially reproduced,4 to 5.3,2.56375
+"Centred, kappa=3.0, symmetric, n=2500",14.7,13.6667,-0.0702948,reproduced,11 to 18,4.08886
+"HAC-DM, kappa=3.0, symmetric, n=13000",3.2,4.33333,0.354167,not reproduced,3.2 to 4,2.03227
+"CBB, kappa=3.0, symmetric, n=13000",5.3,6.16667,0.163522,partially reproduced,0 to 7,2.58692
+"FMP, kappa=3.0, symmetric, n=13000",4.2,5,0.190476,partially reproduced,4 to 5.3,2.3162
+"Centred, kappa=3.0, symmetric, n=13000",12.8,14,0.09375,reproduced,11 to 18,3.85774
+"HAC-DM, kappa=3.0, skewed, n=2500",3.8,3.5,-0.0789474,reproduced,3.2 to 4,2.20774
+"CBB, kappa=3.0, skewed, n=2500",7,6.66667,-0.047619,reproduced,0 to 7,2.94618
+"FMP, kappa=3.0, skewed, n=2500",4.5,4.83333,0.0740741,reproduced,4 to 5.3,2.39374
+"Centred, kappa=3.0, skewed, n=2500",17.7,14,-0.20904,partially reproduced,11 to 18,4.40713
+"HAC-DM, kappa=3.0, skewed, n=13000",3.7,2.66667,-0.279279,not reproduced,3.2 to 4,2.17963
+"CBB, kappa=3.0, skewed, n=13000",5.3,6.16667,0.163522,partially reproduced,0 to 7,2.58692
+"FMP, kappa=3.0, skewed, n=13000",5.3,4.33333,-0.18239,partially reproduced,4 to 5.3,2.58692
+"Centred, kappa=3.0, skewed, n=13000",15.5,15.5,0,reproduced,11 to 18,4.17892
+"HAC-DM, kappa=3.5, symmetric, n=2500",4,3.33333,-0.166667,partially reproduced,3.2 to 4,2.26274
+"CBB, kappa=3.5, symmetric, n=2500",5.7,5.66667,-0.00584795,reproduced,0 to 7,2.67709
+"FMP, kappa=3.5, symmetric, n=2500",4.5,3.66667,-0.185185,not reproduced,4 to 5.3,2.39374
+"Centred, kappa=3.5, symmetric, n=2500",12,12.3333,0.0277778,reproduced,11 to 18,3.75233
+"HAC-DM, kappa=3.5, symmetric, n=13000",4,4.16667,0.0416667,not reproduced,3.2 to 4,2.26274
+"CBB, kappa=3.5, symmetric, n=13000",6.7,5.66667,-0.154229,partially reproduced,0 to 7,2.88701
+"FMP, kappa=3.5, symmetric, n=13000",5,4.5,-0.1,reproduced,4 to 5.3,2.51661
+"Centred, kappa=3.5, symmetric, n=13000",11.5,10.1667,-0.115942,not reproduced,11 to 18,3.68375
+"HAC-DM, kappa=3.5, skewed, n=2500",3.2,3.5,0.09375,reproduced,3.2 to 4,2.03227
+"CBB, kappa=3.5, skewed, n=2500",6.2,5.83333,-0.0591398,reproduced,0 to 7,2.78462
+"FMP, kappa=3.5, skewed, n=2500",4.2,4.66667,0.111111,partially reproduced,4 to 5.3,2.3162
+"Centred, kappa=3.5, skewed, n=2500",12.7,12.6667,-0.00262467,reproduced,11 to 18,3.84484
+"HAC-DM, kappa=3.5, skewed, n=13000",3.3,4,0.212121,partially reproduced,3.2 to 4,2.06272
+"CBB, kappa=3.5, skewed, n=13000",5.8,6.5,0.12069,partially reproduced,0 to 7,2.69904
+"FMP, kappa=3.5, skewed, n=13000",4,4.33333,0.0833333,reproduced,4 to 5.3,2.26274
+"Centred, kappa=3.5, skewed, n=13000",11.2,12.1667,0.0863095,reproduced,11 to 18,3.64154

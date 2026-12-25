@@ -32,12 +32,23 @@ def verdict(ours: float, paper: float, half_width: float = 0.0, tol: float = REP
     return "reproduced" if difference <= tol * abs(paper) else "partially reproduced"
 
 
-def comparison_row(experiment_item: str, ours: float, paper: float, half_width: float = 0.0) -> dict:
-    """One row of a paper-versus-replication table."""
+def comparison_row(experiment_item: str, ours: float, paper: float, half_width: float = 0.0,
+                   stated_range: tuple[float, float] | None = None) -> dict:
+    """One row of a paper-versus-replication table.
+
+    A value outside ``stated_range``, an interval the paper gives for the metric,
+    is not reproduced however close it is to ``paper``.
+    """
     relative = (ours - paper) / abs(paper) if paper else np.nan
-    return {"metric": experiment_item, "paper": paper, "replication": float(ours),
-            "relative_difference": float(relative),
-            "verdict": verdict(float(ours), float(paper), half_width)}
+    outcome = verdict(float(ours), float(paper), half_width)
+    row = {"metric": experiment_item, "paper": paper, "replication": float(ours),
+           "relative_difference": float(relative), "verdict": outcome}
+    if stated_range is not None:
+        low, high = stated_range
+        row["paper_range"] = f"{low:g} to {high:g}"
+        if not low - 1e-9 <= ours <= high + 1e-9:
+            row["verdict"] = "not reproduced"
+    return row
 
 
 def save_table(table: pd.DataFrame | list[dict], name: str) -> None:

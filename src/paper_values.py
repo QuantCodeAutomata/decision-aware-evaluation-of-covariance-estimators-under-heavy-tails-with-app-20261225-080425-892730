@@ -35,6 +35,9 @@ T9 = {
 }
 T9_SIZE = {0.5: {"FMP": 0.058, "CBB": 0.084}, 0.8: {"FMP": 0.024, "CBB": 0.046}}
 
+# Section 3.3: per cent above K at n = 64000 for kappa = 2.5
+T1_EXCESS_RANGE = (12.0, 18.0)
+
 # Table 2: kappa -> limit (P(R*>0), median, IQR), then per n = 250, 1000, 4000, 16000
 T2 = {
     2.5: {"limit": (0.497, -0.06, 7.9), "iqr": (7.9, 8.3, 8.3, 8.4),
@@ -55,6 +58,9 @@ T3 = {
     (3.5, "symmetric"): {"HAC-DM": (4.0, 4.0), "CBB": (5.7, 6.7), "FMP": (4.5, 5.0), "Centred": (12.0, 11.5)},
     (3.5, "skewed"): {"HAC-DM": (3.2, 3.3), "CBB": (6.2, 5.8), "FMP": (4.2, 4.0), "Centred": (12.7, 11.2)},
 }
+
+# Section 6: ranges of the rejection rates (per cent) across the cells of Table 3
+T3_RANGES = {"HAC-DM": (3.2, 4.0), "CBB": (0.0, 7.0), "FMP": (4.0, 5.3), "Centred": (11.0, 18.0)}
 
 # Table 4: (design, law) -> tau_F, tau_F*, tau_k, tau_g2, reversals, by k, by g2, surviving F*
 T4 = {

@@ -61,6 +61,21 @@ def seed_sensitivity() -> list[dict]:
     return rows
 
 
+def excess_over_constant(cells: list[dict]) -> list[dict]:
+    """Rows comparing the deviation from K at the largest common n (per cent) with Section 3.3."""
+    rows = []
+    n = config.T1_NS[-1]
+    for cell in (c for c in cells if c["n"] == n and c["kappa"] != 3.0):
+        design, kappa = cell["design"], cell["kappa"]
+        paper = 100 * (paper_values.T1_SIM[(design, kappa)][config.T1_NS.index(n)]
+                       / paper_values.T1_K[(design, kappa)] - 1)
+        rows.append(reporting.comparison_row(
+            f"per cent above K, {design}, kappa={kappa}, n={n}",
+            100 * (cell["ratio_to_K"] - 1), paper,
+            stated_range=paper_values.T1_EXCESS_RANGE if kappa == 2.5 else None))
+    return rows
+
+
 def plot(cells: list[dict], constants: dict) -> None:
     """Scaled mean loss against n with the limiting constant K."""
     figure, axes = plt.subplots(2, 3, figsize=(12, 6.5), sharex=True)
@@ -107,6 +122,7 @@ def main() -> None:
                     cell["scaled_mean_loss"], paper_values.T1_SIM[(design, kappa)][i]))
                 print(f"{design} kappa={kappa} n={n}: {cell['scaled_mean_loss']:.3f} "
                       f"(K={value:.3f}) [{time.time() - start:.0f}s]", flush=True)
+    comparison.extend(excess_over_constant(cells))
     reporting.save_table(cells, "exp1_table1_simulation")
     reporting.save_table(constant_rows, "exp1_table1_constants")
     reporting.save_table(comparison, "exp1_comparison")

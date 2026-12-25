@@ -1,33 +1,37 @@
-metric,paper,replication,relative_difference,verdict
-"K, symmetric, kappa=2.5",0.312,0.311687,-0.00100222,reproduced
-"n^(a-1) E[RL], symmetric, kappa=2.5, n=1000",0.465,0.461598,-0.00731548,reproduced
-"n^(a-1) E[RL], symmetric, kappa=2.5, n=4000",0.411,0.42887,0.0434788,reproduced
-"n^(a-1) E[RL], symmetric, kappa=2.5, n=16000",0.371,0.368796,-0.00594109,reproduced
-"n^(a-1) E[RL], symmetric, kappa=2.5, n=64000",0.367,0.348309,-0.0509288,reproduced
-"K, symmetric, kappa=3.0",1.331,1.3348,0.00285794,reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.0, n=1000",1.373,1.4209,0.0348879,reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.0, n=4000",1.219,1.53067,0.255675,partially reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.0, n=16000",1.431,1.29972,-0.0917433,reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.0, n=64000",1.377,1.23213,-0.105204,partially reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.0, n=256000",1.123,1.25814,0.120339,partially reproduced
-"K, symmetric, kappa=3.5",7.039,7.05841,0.00275718,reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.5, n=1000",4.984,4.84825,-0.0272371,reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.5, n=4000",5.311,5.25984,-0.0096332,reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.5, n=16000",6.007,5.67253,-0.0556796,reproduced
-"n^(a-1) E[RL], symmetric, kappa=3.5, n=64000",5.721,5.47613,-0.0428026,reproduced
-"K, skewed, kappa=2.5",0.561,0.561286,0.000509652,reproduced
-"n^(a-1) E[RL], skewed, kappa=2.5, n=1000",0.714,0.702726,-0.0157905,reproduced
-"n^(a-1) E[RL], skewed, kappa=2.5, n=4000",0.676,0.695137,0.0283088,reproduced
-"n^(a-1) E[RL], skewed, kappa=2.5, n=16000",0.645,0.650192,0.00805012,reproduced
-"n^(a-1) E[RL], skewed, kappa=2.5, n=64000",0.63,0.623357,-0.0105446,reproduced
-"K, skewed, kappa=3.0",3.552,3.54277,-0.00259933,reproduced
-"n^(a-1) E[RL], skewed, kappa=3.0, n=1000",2.834,2.74789,-0.0303839,reproduced
-"n^(a-1) E[RL], skewed, kappa=3.0, n=4000",3.072,3.17631,0.0339557,reproduced
-"n^(a-1) E[RL], skewed, kappa=3.0, n=16000",3.035,3.0667,0.010444,reproduced
-"n^(a-1) E[RL], skewed, kappa=3.0, n=64000",3.109,3.42268,0.100893,partially reproduced
-"n^(a-1) E[RL], skewed, kappa=3.0, n=256000",3.739,4.15036,0.110019,partially reproduced
-"K, skewed, kappa=3.5",25.215,25.2169,7.59427e-05,reproduced
-"n^(a-1) E[RL], skewed, kappa=3.5, n=1000",11.012,10.6888,-0.02935,reproduced
-"n^(a-1) E[RL], skewed, kappa=3.5, n=4000",13.507,13.8617,0.0262583,reproduced
-"n^(a-1) E[RL], skewed, kappa=3.5, n=16000",16.792,16.9104,0.00704926,reproduced
-"n^(a-1) E[RL], skewed, kappa=3.5, n=64000",18.588,17.0248,-0.0840983,reproduced
+metric,paper,replication,relative_difference,verdict,paper_range
+"K, symmetric, kappa=2.5",0.312,0.311687,-0.00100222,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=2.5, n=1000",0.465,0.461598,-0.00731548,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=2.5, n=4000",0.411,0.42887,0.0434788,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=2.5, n=16000",0.371,0.368796,-0.00594109,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=2.5, n=64000",0.367,0.348309,-0.0509288,reproduced,
+"K, symmetric, kappa=3.0",1.331,1.3348,0.00285794,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.0, n=1000",1.373,1.4209,0.0348879,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.0, n=4000",1.219,1.53067,0.255675,partially reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.0, n=16000",1.431,1.29972,-0.0917433,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.0, n=64000",1.377,1.23213,-0.105204,partially reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.0, n=256000",1.123,1.25814,0.120339,partially reproduced,
+"K, symmetric, kappa=3.5",7.039,7.05841,0.00275718,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.5, n=1000",4.984,4.84825,-0.0272371,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.5, n=4000",5.311,5.25984,-0.0096332,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.5, n=16000",6.007,5.67253,-0.0556796,reproduced,
+"n^(a-1) E[RL], symmetric, kappa=3.5, n=64000",5.721,5.47613,-0.0428026,reproduced,
+"K, skewed, kappa=2.5",0.561,0.561286,0.000509652,reproduced,
+"n^(a-1) E[RL], skewed, kappa=2.5, n=1000",0.714,0.702726,-0.0157905,reproduced,
+"n^(a-1) E[RL], skewed, kappa=2.5, n=4000",0.676,0.695137,0.0283088,reproduced,
+"n^(a-1) E[RL], skewed, kappa=2.5, n=16000",0.645,0.650192,0.00805012,reproduced,
+"n^(a-1) E[RL], skewed, kappa=2.5, n=64000",0.63,0.623357,-0.0105446,reproduced,
+"K, skewed, kappa=3.0",3.552,3.54277,-0.00259933,reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.0, n=1000",2.834,2.74789,-0.0303839,reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.0, n=4000",3.072,3.17631,0.0339557,reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.0, n=16000",3.035,3.0667,0.010444,reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.0, n=64000",3.109,3.42268,0.100893,partially reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.0, n=256000",3.739,4.15036,0.110019,partially reproduced,
+"K, skewed, kappa=3.5",25.215,25.2169,7.59427e-05,reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.5, n=1000",11.012,10.6888,-0.02935,reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.5, n=4000",13.507,13.8617,0.0262583,reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.5, n=16000",16.792,16.9104,0.00704926,reproduced,
+"n^(a-1) E[RL], skewed, kappa=3.5, n=64000",18.588,17.0248,-0.0840983,reproduced,
+"per cent above K, symmetric, kappa=2.5, n=64000",17.6282,11.7495,-0.333481,not reproduced,12 to 18
+"per cent above K, symmetric, kappa=3.5, n=64000",-18.7243,-22.417,-0.197216,partially reproduced,
+"per cent above K, skewed, kappa=2.5, n=64000",12.2995,11.0587,-0.100879,not reproduced,12 to 18
+"per cent above K, skewed, kappa=3.5, n=64000",-26.282,-32.4867,-0.236082,partially reproduced,

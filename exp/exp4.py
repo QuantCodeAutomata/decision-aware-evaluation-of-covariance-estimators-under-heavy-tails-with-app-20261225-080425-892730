@@ -92,6 +92,20 @@ def size_sensitivity(beta: float, gamma: float, correlation: np.ndarray,
     return rows
 
 
+def ratio_sensitivity(correlation: np.ndarray) -> list[dict]:
+    """Spread of the GARCH loss ratio of selected cells over independent seeds."""
+    rows = []
+    for j, (beta, n) in enumerate(config.T9_RATIO_CHECK_CELLS):
+        gamma = volatility.solve_gamma(beta, config.SV_KAPPA)
+        ratios = [run_cell("GARCH", beta, gamma, n, config.T9_REPS[n], correlation,
+                           (4, 4, j, k))["ratio"] for k in range(config.T9_RATIO_CHECK_SETS)]
+        low, high = paper_values.T9[beta]["ratio_range"]
+        rows.append({"beta": beta, "n": n, "sets": len(ratios), "reps_per_set": config.T9_REPS[n],
+                     "min": min(ratios), "max": max(ratios), "pooled": float(np.mean(ratios)),
+                     "paper_low": low, "paper_high": high})
+    return rows
+
+
 def plot(cells: list[dict], constants: dict[float, float]) -> None:
     """Scaled mean loss against n for both models, with K_dep."""
     figure, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
@@ -129,7 +143,7 @@ def comparisons(beta: float, constant: dict, cells: list[dict], size: dict) -> l
     low, high = t9["ratio_range"]
     for cell in (c for c in cells if c["model"] == "GARCH" and c["beta"] == beta):
         rows.append(row(f"Table 9 ratio to (p-1)E[1/n_eff], beta={beta}, n={cell['n']}",
-                        cell["ratio"], (low + high) / 2, (high - low) / 2))
+                        cell["ratio"], (low + high) / 2, (high - low) / 2, (low, high)))
     for test in ("FMP", "CBB"):
         rows.append(row(f"GARCH rejection rate {test}, beta={beta}", size[test],
                         paper_values.T9_SIZE[beta][test]))
@@ -166,6 +180,7 @@ def main() -> None:
     reporting.save_table(sizes, "exp4_test_size")
     reporting.save_table(size_seeds, "exp4_test_size_seeds")
     reporting.save_table(comparison, "exp4_comparison")
+    reporting.save_table(ratio_sensitivity(correlation), "exp4_ratio_seeds")
     plot(cells, k_dep)
     reporting.print_summary(comparison)
 

@@ -48,6 +48,22 @@ def run_cell(kappa: float, gamma: float, design: str, n: int, key: tuple[int, ..
             **{test: float(rate) for test, rate in zip(TESTS, rates)}}
 
 
+def seed_sensitivity(gammas: dict[float, float]) -> list[dict]:
+    """Spread of the rejection rates (per cent) of selected cells over independent seeds."""
+    rows = []
+    for j, (kappa, design, n) in enumerate(config.T3_CHECK_CELLS):
+        sets = [run_cell(kappa, gammas[kappa], design, n, (6, 9, k, j))
+                for k in range(config.T3_CHECK_SETS)]
+        index = config.T3_NS.index(n)
+        for test in TESTS:
+            rates = [100 * s[test] for s in sets]
+            rows.append({"kappa": kappa, "design": design, "n": n, "test": test,
+                         "sets": len(rates), "reps_per_set": config.T3_REPS, "min": min(rates),
+                         "max": max(rates), "pooled": float(np.mean(rates)),
+                         "paper": paper_values.T3[(kappa, design)][test][index]})
+    return rows
+
+
 def comparisons(cells: list[dict]) -> list[dict]:
     """Rows comparing Table 3 with the paper; rates in per cent."""
     rows = []
@@ -61,7 +77,7 @@ def comparisons(cells: list[dict]) -> list[dict]:
             half = 200 * np.sqrt(2 * value / 100 * (1 - value / 100) / config.T3_REPS)
             row = reporting.comparison_row(
                 f"{test}, kappa={cell['kappa']}, {cell['design']}, n={cell['n']}",
-                100 * cell[test], value)
+                100 * cell[test], value, stated_range=paper_values.T3_RANGES[test])
             rows.append(row | {"mc_half_width": half})
     return rows
 
@@ -96,6 +112,8 @@ def main() -> None:
     reporting.save_table(cells, "exp6_table3_size")
     reporting.save_table(gammas, "exp6_gamma")
     reporting.save_table(comparison, "exp6_comparison")
+    reporting.save_table(seed_sensitivity({g["kappa"]: g["gamma"] for g in gammas}),
+                         "exp6_seed_sensitivity")
     plot(cells)
     reporting.print_summary(comparison)
 
