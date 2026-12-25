@@ -219,6 +219,13 @@ def factor_innovations(seed: int = config.T3_DESIGN_SEED,
     return rng.uniform(*config.T3_LOADING, p), rng.uniform(*config.T3_LOADING, p)
 
 
+def second_portfolio_draw(seed: int, p: int) -> np.ndarray:
+    """Raw weights of the second fixed portfolio, drawn after the 2p design parameters."""
+    rng = np.random.default_rng(seed)
+    rng.uniform(size=2 * p)
+    return rng.uniform(*config.T3_WB_RANGE, p)
+
+
 def draw_factor_innovations(rng: np.random.Generator, shape: tuple[int, ...],
                             loadings: np.ndarray, psi: np.ndarray,
                             skewed: bool) -> np.ndarray:

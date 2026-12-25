@@ -1,0 +1,7 @@
+metric,paper,replication,relative_difference,verdict
+"n E[RL], t6, n=500",9.26,9.30204,0.00454041,reproduced
+"n E[RL], t6, n=2000",9.61,9.73798,0.0133171,reproduced
+"n E[RL], t6, n=8000",9.94,9.65995,-0.0281741,reproduced
+"n E[RL], Gaussian, n=500",5.08,5.06619,-0.00271825,reproduced
+"n E[RL], Gaussian, n=2000",5.04,5.04705,0.00139911,reproduced
+"n E[RL], Gaussian, n=8000",4.97,5.01422,0.00889736,reproduced

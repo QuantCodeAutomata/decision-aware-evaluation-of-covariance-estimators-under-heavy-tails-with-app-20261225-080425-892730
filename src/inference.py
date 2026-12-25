@@ -41,6 +41,19 @@ def subsampled_sn_test(d: np.ndarray, block: int | None = None, centred: bool = 
             "reject": bool(statistic < low or statistic > high)}
 
 
+def equal_variance_portfolios(cov: np.ndarray,
+                              raw_b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """1/N and a second portfolio with the same variance, so that E d_t = 0 (Lemma 6.1).
+
+    ``raw_b`` is normalised to sum to one and then rescaled to the variance of 1/N.
+    """
+    w_a = np.ones(len(cov)) / len(cov)
+    w_b = raw_b / raw_b.sum()
+    w_b = w_b * np.sqrt((w_a @ cov @ w_a) / (w_b @ cov @ w_b))
+    assert not np.allclose(w_b, w_a) and not np.allclose(w_b, -w_a)
+    return w_a, w_b
+
+
 def newey_west_lag(n: int) -> int:
     """Bartlett bandwidth floor(4 (n/100)^(2/9))."""
     return int(np.floor(4 * (n / 100) ** (2 / 9)))

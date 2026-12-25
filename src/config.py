@@ -58,6 +58,9 @@ T8_REPS = {500: 20_000, 2_000: 12_000, 8_000: 6_000, 32_000: 3_000}  # (REPO)
 T9_REPS = {500: 3_000, 2_000: 2_000, 8_000: 1_000, 32_000: 400}  # (Appendix C.10)
 T9_SIZE_N = 13_000  # sample size of the test-size check (Appendix C.10)
 T9_SIZE_REPS = 500  # replications of the test-size check (Appendix C.10)
+SEED_GARCH_DESIGN = 7  # one-factor R and portfolios under GARCH (not specified in the paper; REPO)
+KDEP_GOLDIE_CHAINS = 10_000  # parallel recursions for C_+ (not specified in the paper)
+KDEP_GOLDIE_THIN = 20  # steps between retained draws (not specified in the paper)
 
 # ---- Table 2 and Proposition 5.3 ------------------------------------------
 T2_P = 6  # dimension (Table 2)

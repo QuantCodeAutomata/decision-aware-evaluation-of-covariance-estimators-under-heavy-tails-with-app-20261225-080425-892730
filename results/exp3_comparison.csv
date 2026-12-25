@@ -1,0 +1,9 @@
+metric,paper,replication,relative_difference,verdict
+"gamma, beta=0.5",0.4203,0.420343,0.000102096,reproduced
+"E[RL]/((p-1)E[1/n_eff]), beta=0.5, n=250",0.96,0.880372,-0.0829454,reproduced
+"E[RL]/((p-1)E[1/n_eff]), beta=0.5, n=1000",0.92,0.895166,-0.026994,reproduced
+"E[RL]/((p-1)E[1/n_eff]), beta=0.5, n=4000",0.85,0.853765,0.00442966,reproduced
+"gamma, beta=0.8",0.1843,0.184299,-3.87158e-06,reproduced
+"E[RL]/((p-1)E[1/n_eff]), beta=0.8, n=250",1.01,1.00934,-0.000656258,reproduced
+"E[RL]/((p-1)E[1/n_eff]), beta=0.8, n=1000",1,0.977609,-0.0223915,reproduced
+"E[RL]/((p-1)E[1/n_eff]), beta=0.8, n=4000",1,0.997769,-0.00223103,reproduced

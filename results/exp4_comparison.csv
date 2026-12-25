@@ -1,0 +1,35 @@
+metric,paper,replication,relative_difference,verdict
+"C_+, beta=0.5",0.12,0.119679,-0.0026735,reproduced
+"Eh, beta=0.5",0.628,0.627691,-0.000492794,reproduced
+"K_dep, beta=0.5",0.692,0.694542,0.00367273,reproduced
+"Table 8 n^(a-1)E[RL], beta=0.5, n=500",0.841,0.843393,0.00284492,reproduced
+"Table 8 n^(a-1)E[RL], beta=0.5, n=2000",0.769,0.750641,-0.0238739,reproduced
+"Table 8 n^(a-1)E[RL], beta=0.5, n=8000",0.696,0.691653,-0.006246,reproduced
+"Table 8 n^(a-1)E[RL], beta=0.5, n=32000",0.636,0.665614,0.0465629,reproduced
+"Table 9 n^(a-1)E[RL], beta=0.5, n=500",0.77,0.759519,-0.0136116,reproduced
+"Table 9 n^(a-1)E[RL], beta=0.5, n=2000",0.7,0.664664,-0.0504804,reproduced
+"Table 9 n^(a-1)E[RL], beta=0.5, n=8000",0.64,0.659351,0.0302356,reproduced
+"Table 9 n^(a-1)E[RL], beta=0.5, n=32000",0.59,0.657489,0.114389,reproduced
+"Table 9 ratio to (p-1)E[1/n_eff], beta=0.5, n=500",0.815,0.794533,-0.0251124,reproduced
+"Table 9 ratio to (p-1)E[1/n_eff], beta=0.5, n=2000",0.815,0.776198,-0.0476101,reproduced
+"Table 9 ratio to (p-1)E[1/n_eff], beta=0.5, n=8000",0.815,0.786051,-0.0355197,reproduced
+"Table 9 ratio to (p-1)E[1/n_eff], beta=0.5, n=32000",0.815,0.798671,-0.0200356,reproduced
+"GARCH rejection rate FMP, beta=0.5",0.058,0.04,-0.310345,partially reproduced
+"GARCH rejection rate CBB, beta=0.5",0.084,0.064,-0.238095,partially reproduced
+"C_+, beta=0.8",1.42,1.42591,0.00416514,reproduced
+"Eh, beta=0.8",3.185,3.18457,-0.000135434,reproduced
+"K_dep, beta=0.8",0.365,0.356476,-0.023354,reproduced
+"Table 8 n^(a-1)E[RL], beta=0.8, n=500",0.507,0.512208,0.0102716,reproduced
+"Table 8 n^(a-1)E[RL], beta=0.8, n=2000",0.426,0.434348,0.0195973,reproduced
+"Table 8 n^(a-1)E[RL], beta=0.8, n=8000",0.368,0.381204,0.0358798,reproduced
+"Table 8 n^(a-1)E[RL], beta=0.8, n=32000",0.36,0.341527,-0.0513133,reproduced
+"Table 9 n^(a-1)E[RL], beta=0.8, n=500",0.46,0.461717,0.00373181,reproduced
+"Table 9 n^(a-1)E[RL], beta=0.8, n=2000",0.38,0.394882,0.0391629,reproduced
+"Table 9 n^(a-1)E[RL], beta=0.8, n=8000",0.34,0.332706,-0.021453,reproduced
+"Table 9 n^(a-1)E[RL], beta=0.8, n=32000",0.36,0.325841,-0.0948869,reproduced
+"Table 9 ratio to (p-1)E[1/n_eff], beta=0.8, n=500",0.92,0.901866,-0.0197108,reproduced
+"Table 9 ratio to (p-1)E[1/n_eff], beta=0.8, n=2000",0.92,0.890807,-0.0317312,reproduced
+"Table 9 ratio to (p-1)E[1/n_eff], beta=0.8, n=8000",0.92,0.845545,-0.0809291,reproduced
+"Table 9 ratio to (p-1)E[1/n_eff], beta=0.8, n=32000",0.92,0.913141,-0.00745585,reproduced
+"GARCH rejection rate FMP, beta=0.8",0.024,0.048,1,not reproduced
+"GARCH rejection rate CBB, beta=0.8",0.046,0.066,0.434783,partially reproduced

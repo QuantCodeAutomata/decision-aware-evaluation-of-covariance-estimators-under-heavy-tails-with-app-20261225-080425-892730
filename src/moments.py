@@ -4,6 +4,8 @@ from collections.abc import Iterable, Iterator
 
 import numpy as np
 
+from src import decision
+
 
 def covariances(blocks: Iterable[np.ndarray]) -> np.ndarray:
     """Demeaned sample covariances (divisor n), shape (reps, p, p).
@@ -35,3 +37,29 @@ def volatility_statistics(
 
     covs = covariances(returns())
     return covs, totals["h2"] / totals["h"] ** 2, totals["h"] / totals["count"]
+
+
+def loss_and_sample_size(blocks: Iterable[tuple[np.ndarray, np.ndarray]],
+                         sigma: np.ndarray) -> np.ndarray:
+    """(RL_n, 1/n_eff, h_bar_n) of each path in blocks (h, X), shape (3, reps)."""
+    covs, inverse_neff, mean_h = volatility_statistics(blocks)
+    return np.vstack([decision.relative_loss(covs, sigma), inverse_neff, mean_h])
+
+
+def ratio_summary(loss: np.ndarray, inverse_neff: np.ndarray, n: int, p: int,
+                  a: float) -> dict[str, float]:
+    """Mean loss, n^(a-1) E[RL_n] and E[RL_n] / ((p-1) E[1/n_eff]) with standard errors."""
+    reps = len(loss)
+    scaled_neff = (p - 1) * inverse_neff.mean()
+    ratio = loss.mean() / scaled_neff
+    return {
+        "mean_loss": float(loss.mean()),
+        "mean_inverse_neff": float(inverse_neff.mean()),
+        "scaled_mean_loss": float(n ** (a - 1) * loss.mean()),
+        "scaled_mean_loss_se": float(n ** (a - 1) * loss.std(ddof=1) / np.sqrt(reps)),
+        "scaled_inverse_neff": float(n ** (a - 1) * inverse_neff.mean()),
+        "ratio": float(ratio),
+        # delta-method standard error of a ratio of two means over the same paths
+        "ratio_se": float((loss - ratio * (p - 1) * inverse_neff).std(ddof=1)
+                          / (np.sqrt(reps) * scaled_neff)),
+    }
