@@ -1,0 +1,5 @@
+design,p,condition_number
+one-factor,10,18.1232
+one-factor,30,48.4686
+three-factor,10,94.0336
+three-factor,30,2166.04

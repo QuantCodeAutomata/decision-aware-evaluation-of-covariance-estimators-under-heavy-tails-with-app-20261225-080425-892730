@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterator
 import numpy as np
 from scipy.special import gammaln
 
-from src import config
+from src import config, volatility
 
 Draw = Callable[[np.random.Generator, tuple[int, ...]], np.ndarray]
 
@@ -151,6 +151,23 @@ def iid_blocks(rng: np.random.Generator, draw: Draw, reps: int, n: int,
 
 
 # ---- volatility recursions --------------------------------------------------
+
+def law_sample(rng: np.random.Generator, law: str, sigma: np.ndarray,
+               reps: int, n: int) -> np.ndarray:
+    """Returns (reps, n, p) of a Section 7.1 law with covariance ``sigma``."""
+    if law in ("gauss", "t3", "t5"):
+        nu = {"gauss": np.inf, "t3": config.S7_T_NU, "t5": 5.0}[law]
+        return elliptical(sigma, nu)(rng, (reps, n))
+    if law == "skewt3":
+        return skew_t_with_covariance(sigma, config.S7_T_NU)(rng, (reps, n))
+    beta = {"sv_slow": config.S7_SV_BETA_SLOW, "sv_fast": config.S7_SV_BETA_FAST}[law]
+    gamma = volatility.solve_gamma(beta, config.S7_SV_KAPPA)
+    h = np.concatenate(list(stochastic_volatility_blocks(
+        rng, reps, n, beta, gamma, config.S7_SV_BURN)), axis=1)
+    factor = np.linalg.cholesky(sigma / volatility.mean_volatility(beta, gamma))
+    z = rng.standard_normal((reps, n, len(sigma))) @ factor.T
+    return np.sqrt(h)[..., None] * z
+
 
 def centred_skew_marks(sigma: np.ndarray) -> tuple[Draw, np.ndarray]:
     """Skewed marks g(Z) - E g(Z), Z ~ N(0, sigma), and their covariance (Proposition 5.3)."""

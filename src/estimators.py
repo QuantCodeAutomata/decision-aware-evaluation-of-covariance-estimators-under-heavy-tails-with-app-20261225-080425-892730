@@ -123,6 +123,11 @@ def oas(x: np.ndarray) -> np.ndarray:
     return OAS().fit(x).covariance_
 
 
+def oas_intensity(x: np.ndarray) -> float:
+    """Shrinkage intensity of the OAS estimator (sklearn OAS)."""
+    return float(OAS().fit(x).shrinkage_)
+
+
 def sklearn_ledoit_wolf(x: np.ndarray) -> np.ndarray:
     """sklearn LedoitWolf, the same scaled-identity estimator as ``ledoit_wolf``."""
     return LedoitWolf().fit(x).covariance_
