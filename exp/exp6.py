@@ -56,11 +56,12 @@ def comparisons(cells: list[dict]) -> list[dict]:
         index = config.T3_NS.index(cell["n"])
         for test in TESTS:
             value = paper[test][index]
-            # two Monte Carlo standard errors of the difference of two size estimates
+            # reported for reference: two Monte Carlo standard errors of the difference
+            # of two size estimates; the verdict does not use it
             half = 200 * np.sqrt(2 * value / 100 * (1 - value / 100) / config.T3_REPS)
             row = reporting.comparison_row(
                 f"{test}, kappa={cell['kappa']}, {cell['design']}, n={cell['n']}",
-                100 * cell[test], value, half)
+                100 * cell[test], value)
             rows.append(row | {"mc_half_width": half})
     return rows
 
