@@ -1,0 +1,37 @@
+metric,paper,replication,relative_difference,verdict
+"median Hill, 10 industries, raw",3.35,3.38363,0.010039,reproduced
+"25% quantile, 10 industries, raw",3.03,3.02932,-0.000225204,reproduced
+"75% quantile, 10 industries, raw",3.54,3.52033,-0.00555566,reproduced
+"share in (2,4), 10 industries, raw",1,1,0,reproduced
+"median Hill, 10 industries, garch",4.92,4.92398,0.000808112,reproduced
+"25% quantile, 10 industries, garch",4.76,4.75744,-0.00053862,reproduced
+"75% quantile, 10 industries, garch",5.04,5.04332,0.0006597,reproduced
+"share in (2,4), 10 industries, garch",0,0,,reproduced
+"GARCH persistence, 10 industries",0.99,0.986383,-0.00365331,reproduced
+"median Hill, 49 industries, raw",3.42,3.39627,-0.00693758,reproduced
+"25% quantile, 49 industries, raw",3.16,3.18534,0.008018,reproduced
+"75% quantile, 49 industries, raw",3.68,3.64136,-0.0104999,reproduced
+"share in (2,4), 49 industries, raw",1,1,0,reproduced
+"median Hill, 49 industries, garch",4.71,4.7094,-0.000128199,reproduced
+"25% quantile, 49 industries, garch",4.33,4.33372,0.000858969,reproduced
+"75% quantile, 49 industries, garch",5.07,5.07075,0.000148404,reproduced
+"share in (2,4), 49 industries, garch",0.14,0.142857,0.0204082,reproduced
+"GARCH persistence, 49 industries",0.99,0.990935,0.000944475,reproduced
+"median Hill, 25 size/book-to-market, raw",3.21,3.23599,0.00809779,reproduced
+"25% quantile, 25 size/book-to-market, raw",2.94,2.96949,0.0100295,reproduced
+"75% quantile, 25 size/book-to-market, raw",3.45,3.4544,0.00127664,reproduced
+"share in (2,4), 25 size/book-to-market, raw",0.96,1,0.0416667,reproduced
+"median Hill, 25 size/book-to-market, garch",4.94,4.94252,0.000509674,reproduced
+"25% quantile, 25 size/book-to-market, garch",4.77,4.77084,0.000176034,reproduced
+"75% quantile, 25 size/book-to-market, garch",5.23,5.22618,-0.000730593,reproduced
+"share in (2,4), 25 size/book-to-market, garch",0,0,,reproduced
+"GARCH persistence, 25 size/book-to-market",0.99,0.992106,0.00212685,reproduced
+"median Hill, 95 size/book-to-market, raw",3.32,3.3339,0.00418536,reproduced
+"25% quantile, 95 size/book-to-market, raw",3.17,3.15728,-0.00401191,reproduced
+"75% quantile, 95 size/book-to-market, raw",3.55,3.55906,0.00255183,reproduced
+"share in (2,4), 95 size/book-to-market, raw",0.98,0.978947,-0.00107411,reproduced
+"median Hill, 95 size/book-to-market, garch",5.13,5.1271,-0.000565053,reproduced
+"25% quantile, 95 size/book-to-market, garch",4.87,4.87363,0.000744788,reproduced
+"75% quantile, 95 size/book-to-market, garch",5.39,5.39259,0.000479633,reproduced
+"share in (2,4), 95 size/book-to-market, garch",0,0,,reproduced
+"GARCH persistence, 95 size/book-to-market",0.99,0.991401,0.0014155,reproduced
